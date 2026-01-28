@@ -1,0 +1,45 @@
+{
+  "mapping_metadata": {
+    "name": "Field Mapping v1",
+    "version": "1.0.0",
+    "description": "Mappings from raw system fields to ontology terms"
+  },
+  "mappings": [
+    {
+      "source_system": "WSB Lab Report",
+      "system_field_name": "LAB NUMBER",
+      "ontology_term": "Sample ID",
+      "data_type": "string",
+      "example_value": "89468",
+      "validation_status": "Validated",
+      "notes": "Unique identifier assigned by the lab for each sample."
+    },
+    {
+      "source_system": "WSB Lab Report",
+      "system_field_name": "MIX TYPE",
+      "ontology_term": "Mix Design Code",
+      "data_type": "string",
+      "example_value": "S5 PG 64-22",
+      "validation_status": "Validated",
+      "notes": "Approved mix design used for production."
+    },
+    {
+      "source_system": "WSB Lab Report",
+      "system_field_name": "AC %",
+      "ontology_term": "AC Content (Asphalt Cement %)",
+      "data_type": "number",
+      "example_value": 5.3,
+      "validation_status": "Validated",
+      "notes": "Binder content measured during ignition oven test."
+    },
+    {
+      "source_system": "Weather API",
+      "system_field_name": "temp_f",
+      "ontology_term": "Ambient Temperature",
+      "data_type": "number",
+      "example_value": 38,
+      "validation_status": "Validated",
+      "notes": "Ambient air temperature at paving site."
+    }
+  ]
+}

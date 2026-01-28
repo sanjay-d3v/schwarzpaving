@@ -1,0 +1,54 @@
+{
+  "ontology_metadata": {
+    "name": "Asphalt QC Ontology",
+    "version": "1.0.0",
+    "owner": "Engineering QA",
+    "description": "Canonical definitions for asphalt paving quality control"
+  },
+  "entities": [
+    {
+      "category": "Mix Design",
+      "term": "Mix Design Code",
+      "definition": "A unique identifier for the asphalt mix design approved for production.",
+      "data_type": "string",
+      "unit": null,
+      "related_entities": ["QC Test", "Plant", "Job"],
+      "example": "S5 PG 64-22",
+      "source": "DOT Specification",
+      "validation": "Verified"
+    },
+    {
+      "category": "QC Test",
+      "term": "AC Content (Asphalt Cement %)",
+      "definition": "Percentage of asphalt binder by total weight of the asphalt mixture.",
+      "data_type": "number",
+      "unit": "percent",
+      "related_entities": ["Mix Design", "Pay Factor", "Lab Report"],
+      "example": 5.4,
+      "source": "ODOT 401/402",
+      "validation": "Verified"
+    },
+    {
+      "category": "QC Test",
+      "term": "Air Voids %",
+      "definition": "Percentage of air voids present in compacted asphalt mixture.",
+      "data_type": "number",
+      "unit": "percent",
+      "related_entities": ["Compaction", "Density", "Pay Factor"],
+      "example": 6.2,
+      "source": "DOT Specification",
+      "validation": "Verified"
+    },
+    {
+      "category": "Weather",
+      "term": "Ambient Temperature",
+      "definition": "Air temperature measured at the paving site during production or placement.",
+      "data_type": "number",
+      "unit": "F",
+      "related_entities": ["Job", "Paving Operation"],
+      "example": 42,
+      "source": "NOAA / Field Sensor",
+      "validation": "Verified"
+    }
+  ]
+}

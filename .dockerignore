@@ -1,0 +1,37 @@
+# Git
+.git
+.gitignore
+.github
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.Python
+venv/
+env/
+.venv
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*.sublime-*
+
+# OS
+.DS_Store
+.env.local
+
+# Tests
+.pytest_cache
+.coverage
+htmlcov/
+
+# Artifacts
+artifacts/
+*.log
+
+# Node modules (if using any frontend tools)
+node_modules/

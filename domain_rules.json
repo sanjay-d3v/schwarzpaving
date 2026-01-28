@@ -1,0 +1,9 @@
+{
+  "VIM_COLTO_A": {
+    "parameter": "VIM",
+    "min": 4.0,
+    "max": 6.0,
+    "severity": "COMPLIANCE_FAIL",
+    "authority": "COLTO"
+  }
+}

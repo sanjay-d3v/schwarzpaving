@@ -1,0 +1,92 @@
+{
+  "rule_set": {
+    "name": "Domain Rules v1",
+    "version": "1.0.0",
+    "effective_date": "2026-01-01",
+    "owner": "Engineering QA",
+    "description": "Operational and quality control rules derived from specifications and SME knowledge"
+  },
+  "rules": [
+    {
+      "rule_id": "R-001",
+      "status": "active",
+      "linked_entity": ["Weather", "Job"],
+      "condition": {
+        "type": "numeric_threshold",
+        "parameter": "ambient_temperature_f",
+        "operator": "<",
+        "value": 40,
+        "unit": "F"
+      },
+      "action": {
+        "type": "restrict_operation",
+        "description": "Halt paving or reschedule work",
+        "severity": "high"
+      },
+      "exception": {
+        "allowed": true,
+        "conditions": [
+          {
+            "type": "job_type",
+            "value": "emergency_repair"
+          }
+        ],
+        "approval_required": true,
+        "approver_role": "Supervisor"
+      },
+      "source_reference": "DOT Specification",
+      "sme_rationale": "Low temperatures prevent proper asphalt compaction and lead to premature pavement failure."
+    },
+    {
+      "rule_id": "R-002",
+      "status": "active",
+      "linked_entity": ["Logistics", "Truck"],
+      "condition": {
+        "type": "time_threshold",
+        "parameter": "truck_delay_minutes",
+        "operator": ">",
+        "value": 30,
+        "unit": "minutes"
+      },
+      "action": {
+        "type": "trigger_review",
+        "description": "Initiate QA review due to excessive delivery delay",
+        "severity": "medium"
+      },
+      "exception": {
+        "allowed": false
+      },
+      "source_reference": "Internal SOP",
+      "sme_rationale": "Extended haul times can cause asphalt temperature loss and material segregation."
+    },
+    {
+      "rule_id": "R-003",
+      "status": "proposed",
+      "linked_entity": ["QC_Test", "Mix_Design"],
+      "condition": {
+        "type": "percentage_deviation",
+        "parameter": "asphalt_content_deviation",
+        "operator": ">",
+        "value": 0.3,
+        "unit": "percent"
+      },
+      "action": {
+        "type": "mark_test_failure",
+        "description": "Fail QC test and flag mix design for review",
+        "severity": "high"
+      },
+      "exception": {
+        "allowed": true,
+        "conditions": [
+          {
+            "type": "test_repeat",
+            "value": true
+          }
+        ],
+        "approval_required": false
+      },
+      "source_reference": "ODOT 401/402",
+      "sme_rationale": "Asphalt content outside tolerance significantly affects durability and performance."
+    }
+  ]
+}
